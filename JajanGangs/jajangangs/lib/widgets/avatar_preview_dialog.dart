@@ -291,6 +291,12 @@ class _MotionSpec {
   final double tilt, nod, sway, at, hold;
   final double? again;
   static _MotionSpec forId(String id) => switch (AvatarCatalog.displayId(id)) {
+    'cute_tomato' => const _MotionSpec(2400, 2, 3, 1, .5, .02),
+    'cute_potato' => const _MotionSpec(3200, 3, 1, 2, .5, .02),
+    'cute_dimsum' => const _MotionSpec(3600, .5, 3, 0, .5, .02),
+    'cute_cat' => const _MotionSpec(2800, 2, 1, 2, .5, .02),
+    'cute_bunny' => const _MotionSpec(2200, 1, 4, 0, .5, .02),
+    'cute_panda' => const _MotionSpec(4200, 2, 1, 1, .5, .02),
     'anime_02' => const _MotionSpec(3800, -1.6, 0, 0, .44, .045),
     'anime_03' => const _MotionSpec(4800, .3, 2, 0, .62, .015),
     'anime_04' => const _MotionSpec(5200, .5, .8, 0, .35, .01, again: .43),

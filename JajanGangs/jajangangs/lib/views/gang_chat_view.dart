@@ -405,6 +405,8 @@ class _GangChatViewState extends State<GangChatView>
                         ),
                       Expanded(
                         child: ListView.builder(
+                          keyboardDismissBehavior:
+                              ScrollViewKeyboardDismissBehavior.onDrag,
                           reverse: true,
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
@@ -519,6 +521,15 @@ class _GangChatViewState extends State<GangChatView>
                             return GangMessageBubble(
                               key: ValueKey(m.id),
                               message: m,
+                              onProfile: m.senderId == widget.uid
+                                  ? null
+                                  : () => showFriendProfile(
+                                      context,
+                                      peer: m.senderId,
+                                      name: m.name,
+                                      avatar: m.avatarId,
+                                      eventId: widget.eventId,
+                                    ),
                               mine: m.senderId == widget.uid,
                               onRetry: c.canSend
                                   ? () => c.retryMessage(m)
@@ -547,6 +558,10 @@ class _GangChatViewState extends State<GangChatView>
                           children: [
                             Expanded(
                               child: TextField(
+                                onTapOutside: (_) => FocusManager
+                                    .instance
+                                    .primaryFocus
+                                    ?.unfocus(),
                                 controller: text,
                                 enabled: c.canSend,
                                 minLines: 1,

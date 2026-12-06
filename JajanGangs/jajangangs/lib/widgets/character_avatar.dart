@@ -6,6 +6,12 @@ import 'avatar_preview_dialog.dart';
 
 String avatarName(BuildContext context, String id) =>
     switch (AvatarCatalog.displayId(id)) {
+      'cute_tomato' => context.l10n.avatarCuteTomato,
+      'cute_potato' => context.l10n.avatarCutePotato,
+      'cute_dimsum' => context.l10n.avatarCuteDimsum,
+      'cute_cat' => context.l10n.avatarCuteCat,
+      'cute_bunny' => context.l10n.avatarCuteBunny,
+      'cute_panda' => context.l10n.avatarCutePanda,
       'anime_02' => context.l10n.avatarAnime02,
       'anime_03' => context.l10n.avatarAnime03,
       'anime_04' => context.l10n.avatarAnime04,

@@ -697,5 +697,32 @@
         "type": "String"
       }
     }
-  }
+  },
+
+  "avatarCuteTomato": "Tomato",
+  "avatarCutePotato": "Potato",
+  "avatarCuteDimsum": "Dim Sum",
+  "avatarCuteCat": "Cat",
+  "avatarCuteBunny": "Bunny",
+  "avatarCutePanda": "Panda",
+  "cravingDessert": "Dessert",
+  "cravingDrinks": "Drinks",
+  "cravingHealthyFood": "Healthy Food",
+  "profileCompletedJajans": "Completed Jajans",
+  "profileCompletedHint": "Completed events you joined that are still in your history.",
+  "profileStatsError": "Could not load your completed Jajans.",
+  "chatHistoryReadOnly": "Past Jajan · Read only",
+
+  "dmMessage": "Message",
+  "dmTitle": "Private",
+  "dmInboxHint": "Your one-to-one conversations. Open a profile to start chatting.",
+  "dmNoChats": "No private chats yet. Say hello from someone’s profile!",
+  "dmEmpty": "Say hello!",
+  "dmFriendsOnly": "Only friends can message me",
+  "dmFriendsHint": "Saved automatically. Only your friends can send you private messages.",
+  "dmEveryoneHint": "Saved automatically. Everyone can send you private messages. Blocked users cannot.",
+  "dmPrivacyFailed": "Could not save your messaging preference. Please try again.",
+  "dmRestricted": "Messaging is unavailable. The recipient may only accept messages from friends, or one of you has blocked the other.",
+  "dmUnavailable": "Could not open this chat. Check your connection and reopen the profile to try again.",
+  "dmSendFailed": "Message not confirmed. Check your connection and messaging permissions, then retry."
 }

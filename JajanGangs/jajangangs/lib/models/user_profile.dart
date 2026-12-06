@@ -13,6 +13,12 @@ abstract final class AvatarCatalog {
     'anime_08',
     'anime_09',
     'anime_10',
+    'cute_tomato',
+    'cute_potato',
+    'cute_dimsum',
+    'cute_cat',
+    'cute_bunny',
+    'cute_panda',
   ];
   static const defaultId = 'anime_01';
   // Keep stored profiles and historical message/member snapshots valid.
@@ -33,8 +39,9 @@ abstract final class AvatarCatalog {
       ids.contains(id) || legacyIds.contains(id);
   static String displayId(String? id) => ids.contains(id) ? id! : defaultId;
   static String asset(String? id) => 'assets/avatars/${displayId(id)}.webp';
-  static String motionAsset(String? id) =>
-      'assets/avatars/motion/${displayId(id)}.webp';
+  static String motionAsset(String? id) => displayId(id).startsWith('cute_')
+      ? asset(id)
+      : 'assets/avatars/motion/${displayId(id)}.webp';
 }
 
 class UserProfile {

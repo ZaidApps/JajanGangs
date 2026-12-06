@@ -1753,4 +1753,88 @@ class AppLocalizationsId extends AppLocalizations {
   String jajanExpiresOn(String time) {
     return 'Kedaluwarsa $time';
   }
+
+  @override
+  String get avatarCuteTomato => 'Tomat';
+
+  @override
+  String get avatarCutePotato => 'Kentang';
+
+  @override
+  String get avatarCuteDimsum => 'Dimsum';
+
+  @override
+  String get avatarCuteCat => 'Kucing';
+
+  @override
+  String get avatarCuteBunny => 'Kelinci';
+
+  @override
+  String get avatarCutePanda => 'Panda';
+
+  @override
+  String get cravingDessert => 'Makanan Penutup';
+
+  @override
+  String get cravingDrinks => 'Minuman';
+
+  @override
+  String get cravingHealthyFood => 'Makanan Sehat';
+
+  @override
+  String get profileCompletedJajans => 'Jajan Selesai';
+
+  @override
+  String get profileCompletedHint =>
+      'Acara selesai yang kamu ikuti dan masih ada di riwayatmu.';
+
+  @override
+  String get profileStatsError => 'Jumlah Jajan selesai belum dapat dimuat.';
+
+  @override
+  String get chatHistoryReadOnly => 'Jajan sebelumnya · Hanya baca';
+
+  @override
+  String get dmMessage => 'Kirim pesan';
+
+  @override
+  String get dmTitle => 'Pribadi';
+
+  @override
+  String get dmInboxHint =>
+      'Percakapan pribadimu. Buka profil untuk mulai mengobrol.';
+
+  @override
+  String get dmNoChats =>
+      'Belum ada obrolan pribadi. Sapa seseorang dari profilnya!';
+
+  @override
+  String get dmEmpty => 'Yuk, sapa dulu!';
+
+  @override
+  String get dmFriendsOnly => 'Hanya teman yang bisa mengirim pesan';
+
+  @override
+  String get dmFriendsHint =>
+      'Disimpan otomatis. Hanya temanmu yang bisa mengirim pesan pribadi.';
+
+  @override
+  String get dmEveryoneHint =>
+      'Disimpan otomatis. Semua orang bisa mengirim pesan pribadi, kecuali pengguna yang diblokir.';
+
+  @override
+  String get dmPrivacyFailed =>
+      'Preferensi pesan belum tersimpan. Silakan coba lagi.';
+
+  @override
+  String get dmRestricted =>
+      'Pesan tidak tersedia. Penerima mungkin hanya menerima pesan dari teman, atau salah satu dari kalian telah memblokir yang lain.';
+
+  @override
+  String get dmUnavailable =>
+      'Obrolan belum dapat dibuka. Periksa koneksi lalu buka kembali profil untuk mencoba lagi.';
+
+  @override
+  String get dmSendFailed =>
+      'Pesan belum dikonfirmasi. Periksa koneksi dan izin pesan, lalu coba lagi.';
 }

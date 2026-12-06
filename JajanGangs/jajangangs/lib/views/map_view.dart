@@ -3,6 +3,7 @@ import 'edit_profile_view.dart';
 import '../widgets/adventure_header.dart';
 import '../widgets/nearby_jajan_card.dart';
 import '../widgets/notification_sound_tile.dart';
+import '../widgets/completed_jajans_card.dart';
 import '../services/jajan_service.dart';
 import '../widgets/activity_bell.dart';
 import 'chat_inbox_view.dart';
@@ -187,6 +188,8 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
                 ),
               const SizedBox(height: 20),
               if (kind == 'profile') ...[
+                CompletedJajansCard(uid: widget.auth.user!.uid),
+                const SizedBox(height: 16),
                 FilledButton.icon(
                   style: FilledButton.styleFrom(
                     backgroundColor: const Color(0xFFFFCD61),

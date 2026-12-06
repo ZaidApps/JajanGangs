@@ -3151,6 +3151,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Expires {time}'**
   String jajanExpiresOn(String time);
+
+  /// No description provided for @avatarCuteTomato.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomato'**
+  String get avatarCuteTomato;
+
+  /// No description provided for @avatarCutePotato.
+  ///
+  /// In en, this message translates to:
+  /// **'Potato'**
+  String get avatarCutePotato;
+
+  /// No description provided for @avatarCuteDimsum.
+  ///
+  /// In en, this message translates to:
+  /// **'Dim Sum'**
+  String get avatarCuteDimsum;
+
+  /// No description provided for @avatarCuteCat.
+  ///
+  /// In en, this message translates to:
+  /// **'Cat'**
+  String get avatarCuteCat;
+
+  /// No description provided for @avatarCuteBunny.
+  ///
+  /// In en, this message translates to:
+  /// **'Bunny'**
+  String get avatarCuteBunny;
+
+  /// No description provided for @avatarCutePanda.
+  ///
+  /// In en, this message translates to:
+  /// **'Panda'**
+  String get avatarCutePanda;
+
+  /// No description provided for @cravingDessert.
+  ///
+  /// In en, this message translates to:
+  /// **'Dessert'**
+  String get cravingDessert;
+
+  /// No description provided for @cravingDrinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Drinks'**
+  String get cravingDrinks;
+
+  /// No description provided for @cravingHealthyFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthy Food'**
+  String get cravingHealthyFood;
+
+  /// No description provided for @profileCompletedJajans.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed Jajans'**
+  String get profileCompletedJajans;
+
+  /// No description provided for @profileCompletedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed events you joined that are still in your history.'**
+  String get profileCompletedHint;
+
+  /// No description provided for @profileStatsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your completed Jajans.'**
+  String get profileStatsError;
+
+  /// No description provided for @chatHistoryReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Past Jajan · Read only'**
+  String get chatHistoryReadOnly;
+
+  /// No description provided for @dmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get dmMessage;
+
+  /// No description provided for @dmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Private'**
+  String get dmTitle;
+
+  /// No description provided for @dmInboxHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your one-to-one conversations. Open a profile to start chatting.'**
+  String get dmInboxHint;
+
+  /// No description provided for @dmNoChats.
+  ///
+  /// In en, this message translates to:
+  /// **'No private chats yet. Say hello from someone’s profile!'**
+  String get dmNoChats;
+
+  /// No description provided for @dmEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Say hello!'**
+  String get dmEmpty;
+
+  /// No description provided for @dmFriendsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only friends can message me'**
+  String get dmFriendsOnly;
+
+  /// No description provided for @dmFriendsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved automatically. Only your friends can send you private messages.'**
+  String get dmFriendsHint;
+
+  /// No description provided for @dmEveryoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved automatically. Everyone can send you private messages. Blocked users cannot.'**
+  String get dmEveryoneHint;
+
+  /// No description provided for @dmPrivacyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save your messaging preference. Please try again.'**
+  String get dmPrivacyFailed;
+
+  /// No description provided for @dmRestricted.
+  ///
+  /// In en, this message translates to:
+  /// **'Messaging is unavailable. The recipient may only accept messages from friends, or one of you has blocked the other.'**
+  String get dmRestricted;
+
+  /// No description provided for @dmUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open this chat. Check your connection and reopen the profile to try again.'**
+  String get dmUnavailable;
+
+  /// No description provided for @dmSendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Message not confirmed. Check your connection and messaging permissions, then retry.'**
+  String get dmSendFailed;
 }
 
 class _AppLocalizationsDelegate

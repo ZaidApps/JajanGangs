@@ -11,10 +11,6 @@ class ChatInboxController extends ChangeNotifier {
   final rooms = <String, DocumentSnapshot<Map<String, dynamic>>>{};
   StreamSubscription<QuerySnapshot<Map<String, dynamic>>>? _subscription;
   DocumentSnapshot<Map<String, dynamic>>? _cursor;
-  Timer? _expiryTimer;
-  DateTime _cutoff = DateTime.now().subtract(
-    const Duration(days: 7, minutes: 45),
-  );
   bool loading = true,
       more = true,
       paging = false,
@@ -23,7 +19,6 @@ class ChatInboxController extends ChangeNotifier {
   Query<Map<String, dynamic>> get _query => FirebaseFirestore.instance
       .collection('jajan_events')
       .where('memberIds', arrayContains: uid)
-      .where('createdAt', isGreaterThan: Timestamp.fromDate(_cutoff))
       .orderBy('createdAt', descending: true);
   void _emit() {
     if (!_disposed) notifyListeners();
@@ -31,9 +26,8 @@ class ChatInboxController extends ChangeNotifier {
 
   void listen() {
     _subscription?.cancel();
-    _cutoff = DateTime.now().subtract(const Duration(days: 7, minutes: 45));
     _cursor = null;
-    _pruneExpired();
+    _pruneUnavailable();
     failed = false;
     _emit();
     _subscription = _query
@@ -50,7 +44,7 @@ class ChatInboxController extends ChangeNotifier {
                 rooms.remove(change.doc.id);
               }
             }
-            _pruneExpired();
+            _pruneUnavailable();
             if (_cursor == null && !page.metadata.isFromCache) {
               _cursor = page.docs.lastOrNull;
               more = page.docs.length == 20;
@@ -82,7 +76,7 @@ class ChatInboxController extends ChangeNotifier {
       for (final doc in page.docs) {
         _remember(doc);
       }
-      _pruneExpired();
+      _pruneUnavailable();
       if (page.docs.isNotEmpty) _cursor = page.docs.last;
       more = page.docs.length == 20;
     } catch (_) {
@@ -95,50 +89,34 @@ class ChatInboxController extends ChangeNotifier {
 
   void remove(String id) {
     if (rooms.remove(id) != null) {
-      _pruneExpired();
+      _pruneUnavailable();
       _emit();
     }
   }
 
   void _remember(DocumentSnapshot<Map<String, dynamic>> doc) {
     final event = JajanService.decode(doc);
-    if (event?.isActive == true && event!.memberIds.contains(uid)) {
+    if (event != null &&
+        event.state != 'CANCELLING' &&
+        event.memberIds.contains(uid)) {
       rooms[doc.id] = doc;
     } else {
       rooms.remove(doc.id);
     }
   }
 
-  // One local timer for the next expiry; no polling or extra Firestore reads.
-  void _pruneExpired() {
-    _expiryTimer?.cancel();
-    DateTime? next;
+  void _pruneUnavailable() {
     rooms.removeWhere((id, doc) {
       final event = JajanService.decode(doc);
-      if (event == null || !event.isActive || !event.memberIds.contains(uid)) {
-        return true;
-      }
-      if (next == null || event.expiresAt.isBefore(next!))
-        next = event.expiresAt;
-      return false;
+      return event == null ||
+          event.state == 'CANCELLING' ||
+          !event.memberIds.contains(uid);
     });
-    if (next != null && !_disposed) {
-      final delay = next!.difference(DateTime.now()).inMilliseconds;
-      _expiryTimer = Timer(
-        Duration(milliseconds: delay > 0 ? delay + 10 : 10),
-        () {
-          if (_disposed) return;
-          _pruneExpired();
-          _emit();
-        },
-      );
-    }
   }
 
   @override
   void dispose() {
     _disposed = true;
-    _expiryTimer?.cancel();
     _subscription?.cancel();
     super.dispose();
   }

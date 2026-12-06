@@ -1,3 +1,4 @@
+import 'direct_chat_view.dart';
 import '../widgets/game_dialog.dart';
 import '../widgets/adventure_header.dart';
 
@@ -114,6 +115,14 @@ class _FriendProfileViewState extends State<FriendProfileView> {
                 ),
               ),
               const SizedBox(height: 20),
+              MessageProfileButton(
+                uid: widget.uid,
+                peer: widget.peer,
+                name: f?.name(c.uid) ?? widget.name,
+                avatar: f?.avatar(c.uid) ?? widget.avatar ?? 'anime_01',
+                enabled: c.blocksReady && !c.blocked,
+              ),
+              const SizedBox(height: 16),
               Card(
                 elevation: 0,
                 margin: EdgeInsets.zero,

@@ -1,3 +1,4 @@
+import 'friend_profile_view.dart';
 import '../services/notification_sound.dart';
 import '../controllers/permanent_gang_inbox_controller.dart';
 
@@ -120,6 +121,7 @@ class _PermanentGangEditorState extends State<PermanentGangEditor> {
         ),
       ),
       body: ListView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         padding: const EdgeInsets.all(20),
         children: [
           AdventureHeader(
@@ -129,6 +131,7 @@ class _PermanentGangEditorState extends State<PermanentGangEditor> {
           ),
           const SizedBox(height: 24),
           TextField(
+            onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
             controller: name,
             enabled: !busy,
             maxLength: 40,
@@ -222,6 +225,7 @@ class _PermanentGangListViewState extends State<PermanentGangListView> {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: c,
     builder: (context, _) => ListView(
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       padding: const EdgeInsets.all(16),
       children: [
         AdventureHeader(
@@ -439,6 +443,7 @@ class _PermanentGangInvitationViewState
       builder: (context, s) {
         final d = s.data?.data();
         return ListView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           padding: const EdgeInsets.all(24),
           children: [
             FutureBuilder(
@@ -853,6 +858,8 @@ class _PermanentGangChatViewState extends State<PermanentGangChatView>
               if (c.allowed)
                 Expanded(
                   child: ListView.builder(
+                    keyboardDismissBehavior:
+                        ScrollViewKeyboardDismissBehavior.onDrag,
                     reverse: true,
                     padding: const EdgeInsets.all(16),
                     itemCount: all.length + 1,
@@ -903,7 +910,23 @@ class _PermanentGangChatViewState extends State<PermanentGangChatView>
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            if (!mine) ...[avatar, const SizedBox(width: 7)],
+                            if (!mine) ...[
+                              InkWell(
+                                onTap: () => showFriendProfile(
+                                  context,
+                                  peer: m['senderId'] as String,
+                                  name:
+                                      m['name'] as String? ??
+                                      context.l10n.foodie,
+                                  avatar:
+                                      m['avatarId'] as String? ??
+                                      member?['avatarId'] as String?,
+                                ),
+                                customBorder: const CircleBorder(),
+                                child: avatar,
+                              ),
+                              const SizedBox(width: 7),
+                            ],
                             Flexible(
                               child: ConstrainedBox(
                                 constraints: BoxConstraints(
@@ -993,6 +1016,8 @@ class _PermanentGangChatViewState extends State<PermanentGangChatView>
                     children: [
                       Expanded(
                         child: TextField(
+                          onTapOutside: (_) =>
+                              FocusManager.instance.primaryFocus?.unfocus(),
                           controller: text,
                           minLines: 1,
                           maxLines: 4,

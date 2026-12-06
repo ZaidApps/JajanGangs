@@ -1,3 +1,4 @@
+import 'direct_inbox_view.dart';
 import '../widgets/jajan_schedule_badge.dart';
 import 'permanent_gang_view.dart';
 import '../widgets/game_dialog.dart';
@@ -20,7 +21,7 @@ class ChatInboxView extends StatelessWidget {
   final String uid;
   @override
   Widget build(BuildContext context) => DefaultTabController(
-    length: 2,
+    length: 3,
     child: Scaffold(
       backgroundColor: const Color(0xFFF1F6EC),
       appBar: AppBar(
@@ -48,6 +49,7 @@ class ChatInboxView extends StatelessWidget {
         ],
         bottom: TabBar(
           tabs: [
+            Tab(text: context.l10n.dmTitle),
             Tab(text: context.l10n.pgTemporary),
             Tab(text: context.l10n.pgTitle),
           ],
@@ -55,6 +57,7 @@ class ChatInboxView extends StatelessWidget {
       ),
       body: TabBarView(
         children: [
+          DirectInboxView(uid: uid),
           TemporaryChatsView(uid: uid),
           PermanentGangListView(uid: uid),
         ],
@@ -266,7 +269,7 @@ class _ChatRowState extends State<_ChatRow> {
           ? null
           : JajanService.decode(snapshot.data!);
       if (event == null ||
-          !event.isActive ||
+          event.state == 'CANCELLING' ||
           !event.memberIds.contains(widget.uid)) {
         if (event != null || snapshot.data?.metadata.isFromCache == false) {
           removeLater();
@@ -402,6 +405,15 @@ class _ChatRowState extends State<_ChatRow> {
           subtitle: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              if (!event.isActive)
+                Text(
+                  l.chatHistoryReadOnly,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                    color: Color(0xFF7850AC),
+                  ),
+                ),
               JajanScheduleBadge(time: event.scheduledAt, compact: true),
               const SizedBox(height: 5),
               Text(

@@ -20,6 +20,9 @@ Color foodColor(FoodKind kind) => switch (kind) {
   FoodKind.anything => const Color(0xFFFFC541),
   FoodKind.chicken => const Color(0xFFFFA35A),
   FoodKind.pizza => const Color(0xFFEF867D),
+  FoodKind.dessert => const Color(0xFFEB97C3),
+  FoodKind.drinks => const Color(0xFF37DEBF),
+  FoodKind.healthyFood => const Color(0xFF8BCF79),
 };
 IconData foodIcon(FoodKind kind) => switch (kind) {
   FoodKind.noodles => Icons.ramen_dining_rounded,
@@ -29,6 +32,9 @@ IconData foodIcon(FoodKind kind) => switch (kind) {
   FoodKind.anything => Icons.restaurant_rounded,
   FoodKind.chicken => Icons.dinner_dining_rounded,
   FoodKind.pizza => Icons.local_pizza_rounded,
+  FoodKind.dessert => Icons.icecream_rounded,
+  FoodKind.drinks => Icons.local_drink_rounded,
+  FoodKind.healthyFood => Icons.eco_rounded,
 };
 String foodTitle(BuildContext context, FoodKind kind) => switch (kind) {
   FoodKind.noodles => context.l10n.demoNoodles,
@@ -38,6 +44,9 @@ String foodTitle(BuildContext context, FoodKind kind) => switch (kind) {
   FoodKind.anything => context.l10n.cravingAnything,
   FoodKind.chicken => context.l10n.cravingChicken,
   FoodKind.pizza => context.l10n.cravingPizza,
+  FoodKind.dessert => context.l10n.cravingDessert,
+  FoodKind.drinks => context.l10n.cravingDrinks,
+  FoodKind.healthyFood => context.l10n.cravingHealthyFood,
 };
 
 String mapEventTitle(BuildContext context, MapJajan event) => event.isDemo

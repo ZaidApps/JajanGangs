@@ -11,10 +11,12 @@ class GangMessageBubble extends StatelessWidget {
     required this.message,
     required this.mine,
     this.onRetry,
+    this.onProfile,
   });
   final GangMessage message;
   final bool mine;
   final VoidCallback? onRetry;
+  final VoidCallback? onProfile;
   @override
   Widget build(BuildContext context) {
     const ink = Color(0xFF102C42);
@@ -30,7 +32,11 @@ class GangMessageBubble extends StatelessWidget {
             : MainAxisAlignment.start,
         children: [
           if (!mine) ...[
-            CharacterAvatar(avatarId: message.avatarId, size: 34),
+            InkWell(
+              onTap: onProfile,
+              customBorder: const CircleBorder(),
+              child: CharacterAvatar(avatarId: message.avatarId, size: 34),
+            ),
             const SizedBox(width: 8),
           ],
           Flexible(

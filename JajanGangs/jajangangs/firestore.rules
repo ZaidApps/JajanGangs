@@ -14,6 +14,104 @@ service cloud.firestore {
       return existsAfter(/databases/$(database)/documents/users/$(a)/blocks/$(b))
         || existsAfter(/databases/$(database)/documents/users/$(b)/blocks/$(a));
     }
+    function directAudience(uid) {
+      return !exists(/databases/$(database)/documents/users/$(uid)/chat_settings/privacy)
+        || get(/databases/$(database)/documents/users/$(uid)/chat_settings/privacy).data.audience == 'everyone';
+    }
+    function directAllowed(a, b) {
+      let recipient = request.auth.uid == a ? b : a;
+      return socialAllowed(a, b) && (directAudience(recipient)
+        || get(/databases/$(database)/documents/users/$(a)/friends/$(b)).data.status == 'ACCEPTED');
+    }
+    match /users/{uid}/chat_settings/privacy {
+      allow get: if verified();
+      allow create, update: if owner(uid)
+        && request.resource.data.keys().hasOnly(['audience'])
+        && request.resource.data.audience in ['everyone', 'friends'];
+    }
+    match /users/{uid}/direct_links/{peer} {
+      allow get: if owner(uid) || owner(peer);
+      allow create: if (owner(uid) || owner(peer)) && uid != peer
+        && request.resource.data.keys().hasOnly(['roomId'])
+        && request.resource.data.roomId is string
+        && !exists(/databases/$(database)/documents/direct_chats/$(request.resource.data.roomId))
+        && getAfter(/databases/$(database)/documents/direct_chats/$(request.resource.data.roomId)).data.memberIds.toSet() == [uid, peer].toSet();
+    }
+    match /direct_chats/{roomId} {
+      function participant() { return verified() && request.auth.uid in resource.data.memberIds; }
+      function portrait(uid) {
+        let p = get(/databases/$(database)/documents/users/$(uid)).data;
+        return {'name': p.name, 'avatarId': p.avatarId};
+      }
+      function validPortrait(p) {
+        return p is map && p.keys().hasOnly(['name','avatarId'])
+          && p.name is string && p.name.size() > 0 && p.name.size() <= 50
+          && p.avatarId is string && p.avatarId.size() <= 128;
+      }
+      function linked(a, b) {
+        // Links are create-only. Existing links cannot be repointed to a second room.
+        return getAfter(/databases/$(database)/documents/users/$(a)/direct_links/$(b)).data.roomId == roomId;
+      }
+      function newRoom() {
+        let d = request.resource.data;
+        let a = d.memberIds[0];
+        let b = d.memberIds[1];
+        return d.keys().hasOnly(['memberIds','members','createdAt','updatedAt','lastId','lastText','lastSenderId','readIds'])
+          && d.memberIds is list && d.memberIds.size() == 2 && a is string && b is string && a != b
+          && request.auth.uid in d.memberIds && directAllowed(a,b)
+          && d.members is map && d.members.keys().hasOnly([a,b])
+          && validPortrait(d.members[a]) && validPortrait(d.members[b])
+          && exists(/databases/$(database)/documents/users/$(request.auth.uid == a ? b : a))
+          // The caller's identity is authoritative. The other portrait is a
+          // display snapshot, refreshed by that user on their next message.
+          && d.members[request.auth.uid] == portrait(request.auth.uid)
+          && d.createdAt == request.time && d.updatedAt == request.time
+          && d.lastId == '' && d.lastText == '' && d.lastSenderId == '' && d.readIds == {}
+          && linked(a,b) && linked(b,a);
+      }
+      function publish() {
+        let d = request.resource.data;
+        let old = resource.data;
+        let m = getAfter(/databases/$(database)/documents/direct_chats/$(roomId)/messages/$(d.lastId)).data;
+        return d.diff(old).affectedKeys().hasOnly(['members','lastId','lastText','lastSenderId','updatedAt'])
+          && d.lastId != old.lastId
+          && !exists(/databases/$(database)/documents/direct_chats/$(roomId)/messages/$(d.lastId))
+          && d.lastSenderId == request.auth.uid && d.updatedAt == request.time
+          && d.members.diff(old.members).affectedKeys().hasOnly([request.auth.uid])
+          && d.members[request.auth.uid] == portrait(request.auth.uid)
+          && m.senderId == request.auth.uid && m.text == d.lastText && m.createdAt == request.time;
+      }
+      function readMarker() {
+        let d = request.resource.data;
+        return d.diff(resource.data).affectedKeys().hasOnly(['readIds'])
+          && d.readIds is map && d.readIds.diff(resource.data.readIds).affectedKeys().hasOnly([request.auth.uid])
+          && d.readIds[request.auth.uid] is string && d.readIds[request.auth.uid].size() <= 128;
+      }
+      allow get: if participant();
+      allow list: if participant() && request.query.limit <= 20;
+      allow create: if verified() && newRoom();
+      allow update: if participant() && (readMarker() || publish());
+      match /messages/{messageId} {
+        function parent() { return get(/databases/$(database)/documents/direct_chats/$(roomId)).data; }
+        function member() { return verified() && request.auth.uid in parent().memberIds; }
+        function validMessage() {
+          let d = request.resource.data;
+          let p = parent();
+          let after = getAfter(/databases/$(database)/documents/direct_chats/$(roomId)).data;
+          let profile = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+          return d.keys().hasOnly(['senderId','name','avatarId','text','createdAt'])
+            && d.senderId == request.auth.uid && d.name == profile.name && d.avatarId == profile.avatarId
+            && d.text is string && d.text.size() > 0 && d.text.size() <= 1000
+            && d.createdAt == request.time && directAllowed(p.memberIds[0],p.memberIds[1])
+            && after.lastId == messageId && after.lastText == d.text && after.lastSenderId == request.auth.uid
+            && after.updatedAt == request.time;
+        }
+        allow get: if member();
+        allow list: if member() && request.query.limit <= 30;
+        allow create: if member() && validMessage();
+      }
+    }
+
     match /user_reports/{reportId} {
       allow get: if verified() && (!exists(/databases/$(database)/documents/user_reports/$(reportId)) || resource.data.reporterId == request.auth.uid);
       allow create: if verified()
@@ -33,7 +131,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasAll(['name', 'avatarId', 'createdAt', 'updatedAt'])
         && (!('bio' in request.resource.data) || (request.resource.data.bio is string && request.resource.data.bio.size() <= 150))
         && request.resource.data.avatarId is string
-        && request.resource.data.avatarId in ['cat', 'frog', 'robot', 'panda', 'fox', 'bunny', 'bear', 'alien', 'penguin', 'monster', 'anime_01', 'anime_02', 'anime_03', 'anime_04', 'anime_05', 'anime_06', 'anime_07', 'anime_08', 'anime_09', 'anime_10']
+        && request.resource.data.avatarId in ['cat', 'frog', 'robot', 'panda', 'fox', 'bunny', 'bear', 'alien', 'penguin', 'monster', 'anime_01', 'anime_02', 'anime_03', 'anime_04', 'anime_05', 'anime_06', 'anime_07', 'anime_08', 'anime_09', 'anime_10', 'cute_tomato', 'cute_potato', 'cute_dimsum', 'cute_cat', 'cute_bunny', 'cute_panda']
         && request.resource.data.name is string
         && request.resource.data.name.size() >= 1
         && request.resource.data.name.size() <= 50
@@ -87,7 +185,7 @@ service cloud.firestore {
             && ((d.fromId == uid && d.toId == peer) || (d.fromId == peer && d.toId == uid))
             && getAfter(/databases/$(database)/documents/users/$(peer)/friends/$(uid)).data == d;
         }
-        function targetSnapshot(d, e) {
+        function targetSnapshot(d) {
           let member = get(/databases/$(database)/documents/jajan_events/$(d.sourceEventId)/join_requests/$(d.toId)).data;
           return member.status == 'ACCEPTED' && d.toName == member.name && d.toAvatarId == member.avatarId;
         }
@@ -105,7 +203,7 @@ service cloud.firestore {
             && e.state != 'CANCELLING' && d.toId in e.memberIds
             && (e.get('visibility', 'private') == 'public' || d.fromId in e.memberIds)
             && ((e.creatorId == d.toId && d.toName == e.creatorName && d.toAvatarId == e.creatorAvatarId)
-              || (e.creatorId != d.toId && targetSnapshot(d, e)))
+              || (e.creatorId != d.toId && targetSnapshot(d)))
             && n.versionId == d.versionId && n.createdAt == request.time;
         }
         function decision() {
@@ -179,7 +277,7 @@ service cloud.firestore {
         && d.get('joinPolicy', 'private') in ['public', 'private']
         && d.creatorName == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.name
         && d.creatorAvatarId == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.avatarId
-        && d.craving in ['anything', 'fastFood', 'chicken', 'pizza', 'cafe', 'streetFood']
+        && d.craving in ['anything', 'fastFood', 'chicken', 'pizza', 'cafe', 'streetFood', 'dessert', 'drinks', 'healthyFood']
         && d.capacity is int && d.capacity >= 2 && d.capacity <= 12
         && d.memberIds is list && d.memberIds.size() == 1 && d.memberIds[0] == request.auth.uid
         && d.memberCount == 1 && d.state == 'OPEN'
@@ -342,6 +440,9 @@ service cloud.firestore {
         && (request.auth.uid in resource.data.memberIds
           || resource.data.creatorId == request.auth.uid
           || (resource.data.get('visibility', 'private') == 'public' && resource.data.state == 'OPEN'));
+      // Allows the on-demand completed-event count for the signed-in member.
+      allow list: if verified() && resource.data.state == 'COMPLETED'
+        && request.auth.uid in resource.data.memberIds;
       allow create: if verified() && exists(/databases/$(database)/documents/users/$(request.auth.uid))
         && validEvent()
         && getAfter(/databases/$(database)/documents/active_jajan_slots/$(request.auth.uid)).data.eventId == eventId;
@@ -690,7 +791,7 @@ service cloud.firestore {
         let d = request.resource.data;
         return d.keys().hasOnly(['name','avatarId','capacity','ownerId','memberIds','members','state','createdAt','updatedAt','lastId','lastSenderId'])
           && d.name is string && d.name.size() > 0 && d.name.size() <= 40 && d.name.matches('.*[^ ].*')
-          && d.avatarId in ['cat','frog','robot','panda','fox','bunny','bear','alien','penguin','monster', 'anime_01', 'anime_02', 'anime_03', 'anime_04', 'anime_05', 'anime_06', 'anime_07', 'anime_08', 'anime_09', 'anime_10']
+          && d.avatarId in ['cat','frog','robot','panda','fox','bunny','bear','alien','penguin','monster', 'anime_01', 'anime_02', 'anime_03', 'anime_04', 'anime_05', 'anime_06', 'anime_07', 'anime_08', 'anime_09', 'anime_10', 'cute_tomato', 'cute_potato', 'cute_dimsum', 'cute_cat', 'cute_bunny', 'cute_panda']
           && d.capacity is int && d.capacity >= 2 && d.capacity <= 12
           && d.memberIds is list && d.memberIds.size() >= 1 && d.memberIds.size() <= d.capacity
           && d.memberIds.toSet().size() == d.memberIds.size()

@@ -1,6 +1,25 @@
 import 'home_map_state.dart';
 
-enum Craving { anything, fastFood, chicken, pizza, cafe, streetFood }
+enum Craving {
+  anything,
+  fastFood,
+  chicken,
+  pizza,
+  cafe,
+  streetFood,
+  dessert,
+  drinks,
+  healthyFood,
+}
+
+const selectableCravings = [
+  Craving.anything,
+  Craving.fastFood,
+  Craving.dessert,
+  Craving.healthyFood,
+  Craving.drinks,
+  Craving.streetFood,
+];
 
 extension CravingDetails on Craving {
   String get key => switch (this) {
@@ -10,6 +29,9 @@ extension CravingDetails on Craving {
     Craving.pizza => 'cravingPizza',
     Craving.cafe => 'cravingCafe',
     Craving.streetFood => 'cravingStreetFood',
+    Craving.dessert => 'cravingDessert',
+    Craving.drinks => 'cravingDrinks',
+    Craving.healthyFood => 'cravingHealthyFood',
   };
   FoodKind get foodKind => switch (this) {
     Craving.anything => FoodKind.anything,
@@ -18,6 +40,9 @@ extension CravingDetails on Craving {
     Craving.pizza => FoodKind.pizza,
     Craving.cafe => FoodKind.coffee,
     Craving.streetFood => FoodKind.satay,
+    Craving.dessert => FoodKind.dessert,
+    Craving.drinks => FoodKind.drinks,
+    Craving.healthyFood => FoodKind.healthyFood,
   };
 }
 

@@ -1,3 +1,5 @@
+import '../widgets/messaging_privacy_tile.dart';
+
 import 'package:flutter/material.dart';
 
 import '../controllers/auth_controller.dart';
@@ -88,6 +90,8 @@ class _EditProfileViewState extends State<EditProfileView> {
               leading: CharacterAvatar(avatarId: avatar, size: 64),
             ),
             const SizedBox(height: 24),
+            MessagingPrivacyTile(uid: widget.auth.user!.uid),
+            const SizedBox(height: 16),
             AvatarPicker(
               initialValue: avatar,
               enabled: !saving,
@@ -95,6 +99,8 @@ class _EditProfileViewState extends State<EditProfileView> {
             ),
             const SizedBox(height: 24),
             TextFormField(
+              onTapOutside: (_) =>
+                  FocusManager.instance.primaryFocus?.unfocus(),
               controller: name,
               enabled: !saving,
               maxLength: 50,
@@ -107,6 +113,8 @@ class _EditProfileViewState extends State<EditProfileView> {
             ),
             const SizedBox(height: 16),
             TextFormField(
+              onTapOutside: (_) =>
+                  FocusManager.instance.primaryFocus?.unfocus(),
               controller: bio,
               enabled: !saving,
               maxLength: 150,

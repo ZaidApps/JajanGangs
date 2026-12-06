@@ -12,6 +12,11 @@ extension LocalizedMessages on AppLocalizations {
   String message(String key) {
     if (key.startsWith('signInFailed:')) return signInFailed(key.substring(13));
     return switch (key) {
+      'dmRestricted' => dmRestricted,
+      'dmUnavailable' => dmUnavailable,
+      'dmSendFailed' => dmSendFailed,
+      'dmPrivacyFailed' => dmPrivacyFailed,
+
       'jajanScheduleInvalid' => jajanScheduleInvalid,
       'pgAlreadyMember' => pgAlreadyMember,
       'pgError' => pgError,
@@ -184,6 +189,9 @@ extension LocalizedMessages on AppLocalizations {
       'avatarRequired' => avatarRequired,
       'cravingAnything' => cravingAnything,
       'cravingFastFood' => cravingFastFood,
+      'cravingDessert' => cravingDessert,
+      'cravingDrinks' => cravingDrinks,
+      'cravingHealthyFood' => cravingHealthyFood,
       'cravingChicken' => cravingChicken,
       'cravingPizza' => cravingPizza,
       'cravingCafe' => cravingCafe,

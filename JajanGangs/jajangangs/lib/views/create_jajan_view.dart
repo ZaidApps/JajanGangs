@@ -143,6 +143,7 @@ class _CreateJajanViewState extends State<CreateJajanView> {
             ),
           ),
           body: ListView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
             children: [
               AdventureHeader(
@@ -213,7 +214,7 @@ class _CreateJajanViewState extends State<CreateJajanView> {
                 builder: (context, box) => Wrap(
                   spacing: 10,
                   runSpacing: 10,
-                  children: Craving.values.map((craving) {
+                  children: selectableCravings.map((craving) {
                     final selected = c.craving == craving;
                     return SizedBox(
                       width: (box.maxWidth - 10) / 2,
@@ -430,6 +431,8 @@ class _CreateJajanViewState extends State<CreateJajanView> {
               const SizedBox(height: 20),
               if (!c.restoring)
                 TextFormField(
+                  onTapOutside: (_) =>
+                      FocusManager.instance.primaryFocus?.unfocus(),
                   key: ValueKey(c.pending?.id ?? 'new-description'),
                   initialValue: c.description,
                   enabled: !c.locked,

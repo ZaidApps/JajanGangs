@@ -1761,4 +1761,88 @@ class AppLocalizationsEn extends AppLocalizations {
   String jajanExpiresOn(String time) {
     return 'Expires $time';
   }
+
+  @override
+  String get avatarCuteTomato => 'Tomato';
+
+  @override
+  String get avatarCutePotato => 'Potato';
+
+  @override
+  String get avatarCuteDimsum => 'Dim Sum';
+
+  @override
+  String get avatarCuteCat => 'Cat';
+
+  @override
+  String get avatarCuteBunny => 'Bunny';
+
+  @override
+  String get avatarCutePanda => 'Panda';
+
+  @override
+  String get cravingDessert => 'Dessert';
+
+  @override
+  String get cravingDrinks => 'Drinks';
+
+  @override
+  String get cravingHealthyFood => 'Healthy Food';
+
+  @override
+  String get profileCompletedJajans => 'Completed Jajans';
+
+  @override
+  String get profileCompletedHint =>
+      'Completed events you joined that are still in your history.';
+
+  @override
+  String get profileStatsError => 'Could not load your completed Jajans.';
+
+  @override
+  String get chatHistoryReadOnly => 'Past Jajan · Read only';
+
+  @override
+  String get dmMessage => 'Message';
+
+  @override
+  String get dmTitle => 'Private';
+
+  @override
+  String get dmInboxHint =>
+      'Your one-to-one conversations. Open a profile to start chatting.';
+
+  @override
+  String get dmNoChats =>
+      'No private chats yet. Say hello from someone’s profile!';
+
+  @override
+  String get dmEmpty => 'Say hello!';
+
+  @override
+  String get dmFriendsOnly => 'Only friends can message me';
+
+  @override
+  String get dmFriendsHint =>
+      'Saved automatically. Only your friends can send you private messages.';
+
+  @override
+  String get dmEveryoneHint =>
+      'Saved automatically. Everyone can send you private messages. Blocked users cannot.';
+
+  @override
+  String get dmPrivacyFailed =>
+      'Could not save your messaging preference. Please try again.';
+
+  @override
+  String get dmRestricted =>
+      'Messaging is unavailable. The recipient may only accept messages from friends, or one of you has blocked the other.';
+
+  @override
+  String get dmUnavailable =>
+      'Could not open this chat. Check your connection and reopen the profile to try again.';
+
+  @override
+  String get dmSendFailed =>
+      'Message not confirmed. Check your connection and messaging permissions, then retry.';
 }

@@ -635,5 +635,32 @@
         "type": "String"
       }
     }
-  }
+  },
+
+  "avatarCuteTomato": "Tomat",
+  "avatarCutePotato": "Kentang",
+  "avatarCuteDimsum": "Dimsum",
+  "avatarCuteCat": "Kucing",
+  "avatarCuteBunny": "Kelinci",
+  "avatarCutePanda": "Panda",
+  "cravingDessert": "Makanan Penutup",
+  "cravingDrinks": "Minuman",
+  "cravingHealthyFood": "Makanan Sehat",
+  "profileCompletedJajans": "Jajan Selesai",
+  "profileCompletedHint": "Acara selesai yang kamu ikuti dan masih ada di riwayatmu.",
+  "profileStatsError": "Jumlah Jajan selesai belum dapat dimuat.",
+  "chatHistoryReadOnly": "Jajan sebelumnya · Hanya baca",
+
+  "dmMessage": "Kirim pesan",
+  "dmTitle": "Pribadi",
+  "dmInboxHint": "Percakapan pribadimu. Buka profil untuk mulai mengobrol.",
+  "dmNoChats": "Belum ada obrolan pribadi. Sapa seseorang dari profilnya!",
+  "dmEmpty": "Yuk, sapa dulu!",
+  "dmFriendsOnly": "Hanya teman yang bisa mengirim pesan",
+  "dmFriendsHint": "Disimpan otomatis. Hanya temanmu yang bisa mengirim pesan pribadi.",
+  "dmEveryoneHint": "Disimpan otomatis. Semua orang bisa mengirim pesan pribadi, kecuali pengguna yang diblokir.",
+  "dmPrivacyFailed": "Preferensi pesan belum tersimpan. Silakan coba lagi.",
+  "dmRestricted": "Pesan tidak tersedia. Penerima mungkin hanya menerima pesan dari teman, atau salah satu dari kalian telah memblokir yang lain.",
+  "dmUnavailable": "Obrolan belum dapat dibuka. Periksa koneksi lalu buka kembali profil untuk mencoba lagi.",
+  "dmSendFailed": "Pesan belum dikonfirmasi. Periksa koneksi dan izin pesan, lalu coba lagi."
 }

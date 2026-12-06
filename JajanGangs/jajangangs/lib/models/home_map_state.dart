@@ -14,7 +14,18 @@ class MapArea {
   static const jakarta = MapArea(-6.20, 106.84, isFallback: true);
 }
 
-enum FoodKind { noodles, coffee, satay, burger, anything, chicken, pizza }
+enum FoodKind {
+  noodles,
+  coffee,
+  satay,
+  burger,
+  anything,
+  chicken,
+  pizza,
+  dessert,
+  drinks,
+  healthyFood,
+}
 
 class MapJajan {
   const MapJajan(

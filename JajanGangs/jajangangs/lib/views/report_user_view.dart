@@ -105,6 +105,7 @@ class _ReportUserViewState extends State<ReportUserView> {
         ),
         const SizedBox(height: 16),
         TextField(
+          onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
           controller: details,
           enabled: !busy,
           maxLength: 500,

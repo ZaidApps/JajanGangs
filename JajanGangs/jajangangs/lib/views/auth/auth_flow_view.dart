@@ -117,6 +117,7 @@ class _AuthFlowViewState extends State<AuthFlowView>
   }
 
   Widget _nameField() => TextFormField(
+    onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
     controller: _name,
     enabled: !auth.busy,
     maxLength: 50,
@@ -136,6 +137,7 @@ class _AuthFlowViewState extends State<AuthFlowView>
     },
   );
   Widget _emailField() => TextFormField(
+    onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
     controller: _email,
     enabled: !auth.busy,
     keyboardType: TextInputType.emailAddress,
@@ -155,6 +157,7 @@ class _AuthFlowViewState extends State<AuthFlowView>
     },
   );
   Widget _passwordField() => TextFormField(
+    onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
     controller: _password,
     enabled: !auth.busy,
     obscureText: _obscure,
@@ -290,6 +293,8 @@ class _AuthFlowViewState extends State<AuthFlowView>
                       _nameField(),
                       const SizedBox(height: 16),
                       TextFormField(
+                        onTapOutside: (_) =>
+                            FocusManager.instance.primaryFocus?.unfocus(),
                         controller: _bio,
                         validator: (value) =>
                             (value ?? '').trim().runes.length > 150

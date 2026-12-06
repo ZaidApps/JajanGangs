@@ -488,6 +488,8 @@ class _FoodMemoryEditorState extends State<FoodMemoryEditor> {
             ),
             const SizedBox(height: 24),
             TextField(
+              onTapOutside: (_) =>
+                  FocusManager.instance.primaryFocus?.unfocus(),
               controller: restaurant,
               enabled: !busy,
               maxLength: 80,
@@ -497,12 +499,16 @@ class _FoodMemoryEditorState extends State<FoodMemoryEditor> {
               ),
             ),
             TextField(
+              onTapOutside: (_) =>
+                  FocusManager.instance.primaryFocus?.unfocus(),
               controller: area,
               enabled: !busy,
               maxLength: 80,
               decoration: fieldDecoration(l.passportArea, Icons.place_outlined),
             ),
             TextField(
+              onTapOutside: (_) =>
+                  FocusManager.instance.primaryFocus?.unfocus(),
               controller: dish,
               enabled: !busy,
               maxLength: 80,
@@ -534,6 +540,8 @@ class _FoodMemoryEditorState extends State<FoodMemoryEditor> {
               ),
             const SizedBox(height: 16),
             TextField(
+              onTapOutside: (_) =>
+                  FocusManager.instance.primaryFocus?.unfocus(),
               controller: review,
               enabled: !busy,
               maxLength: 200,
